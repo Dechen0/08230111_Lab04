@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Learning Journey</title>
+    
+    <!-- Internal CSS -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            padding: 10px 20px;
+            background-color: #333;
+            border-radius: 5px;
+            margin: 0 5px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #555;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 2px 2px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 4px 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .card p {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>My Learning Journey</h1>
+</header>
+
+<nav>
+    <a href="{% url 'index' %}">Home</a>
+    <a href="{% url 'about' %}">About Me</a>
+</nav>
+
+<div class="container">
+    {% if journeys %}
+        {% for journey in journeys %}
+            <div class="card">
+                <h2>{{ journey.title }}</h2>
+                <p>{{ journey.description }}</p>
+                <p><strong>Started:</strong> {{ journey.date_started }}</p>
+                {% if journey.date_completed %}
+                    <p><strong>Completed:</strong> {{ journey.date_completed }}</p>
+                {% else %}
+                    <p><strong>Status:</strong> Ongoing</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No learning journeys added yet. Please add some entries in the admin panel.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
